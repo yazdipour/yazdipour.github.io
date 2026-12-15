@@ -17,7 +17,7 @@
         max-width: 760px;
         margin: 0 auto;
         padding: 40px 20px;
-        background: #111111;
+        background: radial-gradient(circle at 15% 10%, #23264a, transparent 55%), radial-gradient(circle at 85% 70%, #3a2142, transparent 55%), #111111;
         color: #e0e0e0;
         min-height: 100vh;
       }
@@ -56,111 +56,6 @@
       .links a:hover {
         background-color: #404040;
       }
-      hr {
-        border: none;
-        height: 1px;
-        background: linear-gradient(
-          to right,
-          transparent,
-          rgba(255, 255, 255, 0.1),
-          transparent
-        );
-        margin: 40px 0;
-      }
-      .todo {
-        margin-top: 0;
-        background: rgba(255, 255, 255, 0.03);
-        backdrop-filter: blur(10px);
-        border-radius: 16px;
-        padding: 24px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      }
-      .todo h2 {
-        margin-top: 0;
-      }
-      .todo input {
-        width: 100%;
-        padding: 12px 16px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 10px;
-        color: #ffffff;
-        font-size: 14px;
-        transition: all 0.3s ease;
-      }
-      .todo input:focus {
-        outline: none;
-        background: rgba(255, 255, 255, 0.08);
-        border-color: rgba(99, 102, 241, 0.5);
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
-      }
-      .todo input::placeholder {
-        color: rgba(255, 255, 255, 0.4);
-      }
-      .todo button {
-        padding: 10px 18px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 8px;
-        color: #ffffff;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        font-size: 13px;
-      }
-      .todo button:hover {
-        background: rgba(255, 255, 255, 0.1);
-        border-color: rgba(255, 255, 255, 0.2);
-        transform: translateY(-1px);
-      }
-      .todo ul {
-        list-style: none;
-        padding: 0;
-        margin-top: 20px;
-      }
-      .todo li {
-        width: 100%;
-        padding: 12px 16px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        border-radius: 10px;
-        margin: 10px 0;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        transition: all 0.2s ease;
-      }
-      .todo li:hover {
-        background: rgba(255, 255, 255, 0.06);
-        border-color: rgba(255, 255, 255, 0.1);
-      }
-      .todo li span {
-        animation: flashText 1s ease-in-out infinite;
-      }
-      @keyframes flashText {
-        0%, 100% { color: #ffffff; }
-        50% { color: rgba(255, 255, 255, 0.1); }
-      }
-      .todo li button {
-        padding: 4px 10px;
-        font-size: 16px;
-        background: rgba(239, 68, 68, 0.1);
-        border-color: rgba(239, 68, 68, 0.2);
-      }
-      .todo li button:hover {
-        background: rgba(239, 68, 68, 0.2);
-        border-color: rgba(239, 68, 68, 0.3);
-      }
-      .todo li a {
-        color: #818cf8;
-        text-decoration: none;
-        transition: color 0.2s ease;
-      }
-      .todo li a:hover {
-        color: #a5b4fc;
-      }
-      .bookmarks {
-        margin-top: 40px;
-      }
       .bookmarks h3 {
         color: #ffffff;
         margin-top: 35px;
@@ -177,15 +72,17 @@
       }
       .bookmarks .service-card {
         display: block;
-        padding: 8px 12px;
-        background: rgba(255, 255, 255, 0.04);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 12px;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
         text-decoration: none;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         position: relative;
         overflow: hidden;
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.25);
       }
       .bookmarks .service-card::before {
         content: "";
@@ -214,7 +111,7 @@
       .bookmarks .service-card h4 {
         color: #e0e0e0;
         margin: 0;
-        font-size: 14px;
+        font-size: 15px;
         font-weight: 500;
         display: flex;
         align-items: center;
@@ -226,14 +123,14 @@
         color: #ffffff;
       }
       .bookmarks .service-card .icon-container {
-        width: 28px;
-        height: 28px;
+        width: 34px;
+        height: 34px;
         display: flex;
         align-items: center;
         justify-content: center;
         background: rgba(255, 255, 255, 0.05);
         border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 6px;
+        border-radius: 10px;
         flex-shrink: 0;
         transition: all 0.3s ease;
       }
@@ -242,65 +139,81 @@
         border-color: rgba(255, 255, 255, 0.2);
         transform: scale(1.1);
       }
-      .bookmarks h2 {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .bookmarks h2 span {
-        font-size: 13px;
-        cursor: pointer;
-        user-select: none;
-        padding: 6px 14px;
-        border-radius: 8px;
-        background: rgba(99, 102, 241, 0.15);
-        border: 1px solid rgba(99, 102, 241, 0.3);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        font-weight: 500;
-        color: #a5b4fc;
-      }
-      .bookmarks h2 span:hover {
-        background: rgba(99, 102, 241, 0.25);
-        border-color: rgba(99, 102, 241, 0.4);
-        transform: translateY(-1px);
-      }
-      .bookmarks h2 span.toggled {
-        text-decoration: line-through;
-        opacity: 0.5;
-        background: rgba(239, 68, 68, 0.15);
-        border-color: rgba(239, 68, 68, 0.3);
-        color: #fca5a5;
-      }
       .bookmarks .app-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 16px;
+        gap: 12px;
         margin-bottom: 20px;
-        padding: 8px 12px;
-        background: rgba(255, 255, 255, 0.04);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 12px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 26px;
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.25);
       }
       .bookmarks .app-icon {
         display: flex;
         text-decoration: none;
       }
       .bookmarks .app-icon .tile {
-        width: 28px;
-        height: 28px;
+        width: 48px;
+        height: 48px;
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 6px;
+        border-radius: 14px;
         background: rgba(255, 255, 255, 0.05);
         border: 1px solid rgba(255, 255, 255, 0.1);
         transition: all 0.3s ease;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
       }
       .bookmarks .app-icon:hover .tile {
         background: rgba(255, 255, 255, 0.1);
         border-color: rgba(255, 255, 255, 0.2);
         transform: scale(1.1);
+      }
+      .shortcut {
+        position: relative;
+        display: grid;
+      }
+      .shortcut .remove {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        z-index: 2;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        border-radius: 50%;
+      }
+      .bookmarks button,
+      .bookmarks input {
+        font: inherit;
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        cursor: pointer;
+      }
+      .bookmarks button.service-card {
+        text-align: left;
+      }
+      #shortcutForm {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      #shortcutForm[hidden] {
+        display: none;
+      }
+      #shortcutForm input,
+      #shortcutForm button {
+        padding: 10px 14px;
+        border-radius: 12px;
+      }
+      #shortcutForm input {
+        flex: 1;
+        cursor: text;
       }
       @media (max-width: 640px) {
         .bookmarks .service-grid {
@@ -323,22 +236,19 @@
     </style>
   </head>
   <body>
-    <div class="todo">
-      <h2>Todo List</h2>
-      <input type="text" id="todoInput" placeholder="Add task or link..." />
-      <ul id="todoList"></ul>
-    </div>
-
-    <hr />
-
     <div class="bookmarks">
-      <h2>
-        Bookmarks
-        <span id="labToggle" onclick="toggleLab()">✔︎ vpn</span>
-      </h2>
+      <h2>Bookmarks</h2>
 
       <!-- All bookmark sections will be inserted here dynamically -->
       <div id="allBookmarks"></div>
+
+      <h3>My Shortcuts</h3>
+      <div class="service-grid" id="shortcuts"></div>
+      <form id="shortcutForm" hidden>
+        <input name="title" placeholder="Name" aria-label="Name" required />
+        <input name="url" placeholder="URL" aria-label="URL" required />
+        <button>Add</button>
+      </form>
     </div>
 
     <script>
@@ -359,21 +269,9 @@
           },
           {
             name: "Notion",
-            url: "https://www.notion.so/",
+            url: "https://app.notion.com/",
             icon: "simple-icons:notion",
             color: "#ffffff",
-          },
-          {
-            name: "Gemini",
-            url: "https://gemini.google.com/",
-            icon: "simple-icons:google",
-            color: "#4285f4",
-          },
-          {
-            name: "ChatGPT",
-            url: "https://chat.openai.com/",
-            icon: "simple-icons:openai",
-            color: "#10a37f",
           },
           {
             name: "X",
@@ -392,6 +290,12 @@
             url: "https://reddit.com/",
             icon: "mdi:reddit",
             color: "orange",
+          },
+          {
+            name: "Instagram",
+            url: "https://www.instagram.com/",
+            icon: "mdi:instagram",
+            color: "#e4405f",
           },
         ],
         Media: [
@@ -414,74 +318,92 @@
             color: "#ff0000",
           },
         ],
+        "AI Tools": [
+          {
+            name: "Gemini",
+            url: "https://gemini.google.com/",
+            icon: "simple-icons:google",
+            color: "#4285f4",
+          },
+          {
+            name: "ChatGPT",
+            url: "https://chat.openai.com/",
+            icon: "simple-icons:openai",
+            color: "#10a37f",
+          },
+          {
+            name: "Claude",
+            url: "https://claude.ai/",
+            icon: "simple-icons:claude",
+            color: "#d97757",
+          },
+        ],
         Services: [
           {
             name: "HOME",
-            url: "http://lab:8787/",
+            url: "https://lab.tailb19932.ts.net/",
             icon: "mdi:home",
             color: "#eee",
           },
           {
             name: "Karakeep",
-            url: "http://lab:3000/",
+            url: "https://lab.tailb19932.ts.net:13000/",
             icon: "mdi:bookmark",
             color: "#eee",
           },
           {
             name: "NextExplorer",
-            url: "http://lab:9999/",
+            url: "https://lab.tailb19932.ts.net:19999/",
             icon: "mdi:folder",
             color: "orange",
           },
           {
             name: "Grafana",
-            url: "http://lab:3300/",
+            url: "https://lab.tailb19932.ts.net:13300/",
             icon: "simple-icons:grafana",
             color: "#e5492b",
           },
           {
             name: "BookOrbit",
-            url: "http://lab:6060/",
+            url: "https://lab.tailb19932.ts.net:16060/",
             icon: "simple-icons:gitbook",
             color: "#2196f3",
           },
           {
             name: "OmniRoute",
-            url: "http://lab:20130/",
+            url: "https://lab.tailb19932.ts.net:30130/",
             icon: "simple-icons:openrouter",
             color: "#ff69b4",
+          },
+          {
+            name: "Vasta",
+            url: "https://lab.tailb19932.ts.net:15175/",
+            icon: "mdi:atom-variant",
+            color: "#ffffff",
+          },
+          {
+            name: "OpenTodo",
+            url: "https://lab.tailb19932.ts.net:18086/",
+            icon: "mdi:checkbox-marked-circle",
+            color: "#1a73e8",
+          },
+          {
+            name: "Termix",
+            url: "https://lab.tailb19932.ts.net:18085/",
+            icon: "mdi:terminal",
+            color: "orange",
+          },
+          {
+            name: "SparkyFitness",
+            url: "https://lab.tailb19932.ts.net:13004/",
+            icon: "mdi:dumbbell",
+            color: "#AAFF00",
           },
         ],
       };
 
       // Categories rendered as a row of app-style square icons
       const appIconCategories = ["Services"];
-
-      // Toggle Lab URLs
-      function toggleLab() {
-        const toggled = localStorage.getItem("labToggled") === "true";
-        localStorage.setItem("labToggled", !toggled);
-        updateLabToggleUI();
-        loadBookmarks();
-      }
-
-      function updateLabToggleUI() {
-        const toggled = localStorage.getItem("labToggled") === "true";
-        const span = document.getElementById("labToggle");
-        if (toggled) {
-          span.classList.add("toggled");
-        } else {
-          span.classList.remove("toggled");
-        }
-      }
-
-      function getServiceUrl(url) {
-        const toggled = localStorage.getItem("labToggled") === "true";
-        if (toggled && url.startsWith("http://lab")) {
-          return url.replace("http://lab", "http://192.168.0.93");
-        }
-        return url;
-      }
 
       // Load dynamic bookmarks
       function loadBookmarks() {
@@ -495,8 +417,8 @@
             html += '<div class="app-row">';
             services.forEach((service) => {
               html += `
-                <a href="${getServiceUrl(service.url)}" class="app-icon" title="${service.name}" target="_self">
-                  <span class="tile"><span class="iconify" data-icon="${service.icon}" data-width="16" style="color: ${service.color}"></span></span>
+                <a href="${service.url}" class="app-icon" title="${service.name}" target="_self">
+                  <span class="tile"><span class="iconify" data-icon="${service.icon}" data-width="26" style="color: ${service.color}"></span></span>
                 </a>`;
             });
             html += "</div>";
@@ -506,12 +428,11 @@
           html += '<div class="service-grid">';
 
           services.forEach((service) => {
-            const url = getServiceUrl(service.url);
             const icon = service.icon
-              ? `<span class="icon-container"><span class="iconify" data-icon="${service.icon}" data-width="16" style="color: ${service.color}"></span></span>`
+              ? `<span class="icon-container"><span class="iconify" data-icon="${service.icon}" data-width="20" style="color: ${service.color}"></span></span>`
               : "";
             html += `
-                        <a href="${url}" class="service-card" target="_self">
+                        <a href="${service.url}" class="service-card" target="_self">
                             <h4>${icon}${service.name}</h4>
                         </a>
                     `;
@@ -523,65 +444,59 @@
         container.innerHTML = html;
       }
 
-      // Todo list functionality
-      const list = document.getElementById("todoList");
-      const input = document.getElementById("todoInput");
-
-      function loadTodos() {
-        const todos = JSON.parse(localStorage.getItem("todos") || "[]");
-        list.innerHTML = "";
-        todos.forEach((todo, i) => {
-          const li = document.createElement("li");
-          const isLink = /^https?:\/\//i.test(todo);
-          const content = document.createElement(isLink ? "a" : "span");
-          if (isLink) {
-            content.href = todo;
-            content.textContent = todo;
-            content.rel = "noopener noreferrer";
-            content.target = "_blank";
-          } else {
-            content.textContent = todo;
-          }
-
-          const textWrap = document.createElement("span");
-          textWrap.appendChild(content);
-
-          const removeButton = document.createElement("button");
-          removeButton.type = "button";
-          removeButton.textContent = "×";
-          removeButton.addEventListener("click", () => removeTodo(i));
-
-          li.appendChild(textWrap);
-          li.appendChild(removeButton);
-          list.appendChild(li);
-        });
-      }
-
-      function addTodo() {
-        const val = input.value.trim();
-        if (!val) return;
-        const todos = JSON.parse(localStorage.getItem("todos") || "[]");
-        todos.push(val);
-        localStorage.setItem("todos", JSON.stringify(todos));
-        input.value = "";
-        loadTodos();
-      }
-
-      function removeTodo(i) {
-        const todos = JSON.parse(localStorage.getItem("todos") || "[]");
-        todos.splice(i, 1);
-        localStorage.setItem("todos", JSON.stringify(todos));
-        loadTodos();
-      }
-
-      input.addEventListener("keydown", (e) => e.key === "Enter" && addTodo());
-
       // Initialize
-      loadTodos();
-      updateLabToggleUI();
+      const shortcutForm = document.getElementById("shortcutForm");
+
+      function readShortcuts() {
+        return JSON.parse(localStorage.getItem("shortcuts") || "[]");
+      }
+
+      function saveShortcuts(shortcuts) {
+        localStorage.setItem("shortcuts", JSON.stringify(shortcuts));
+        loadShortcuts();
+      }
+
+      function element(tag, props, ...children) {
+        const node = Object.assign(document.createElement(tag), props);
+        node.append(...children);
+        return node;
+      }
+
+      function card(tag, props, symbol, label) {
+        const icon = element("span", { className: "icon-container" }, symbol);
+        return element(tag, { ...props, className: "service-card" }, element("h4", {}, icon, label));
+      }
+
+      function loadShortcuts() {
+        const cards = readShortcuts().map(({ name, url }, i) => {
+          const remove = element("button", { type: "button", className: "remove", ariaLabel: `Remove ${name}` }, "×");
+          remove.onclick = () => saveShortcuts(readShortcuts().filter((_, j) => j !== i));
+          const link = card("a", { href: url }, name[0].toUpperCase(), name);
+          return element("div", { className: "shortcut" }, link, remove);
+        });
+        const add = card("button", { type: "button" }, "+", "Add");
+        add.onclick = () => {
+          shortcutForm.hidden = !shortcutForm.hidden;
+          shortcutForm.elements.title.focus();
+        };
+        document.getElementById("shortcuts").replaceChildren(...cards, add);
+      }
+
+      shortcutForm.onsubmit = (event) => {
+        event.preventDefault();
+        const name = shortcutForm.elements.title.value.trim();
+        let url = shortcutForm.elements.url.value.trim();
+        if (!name || !url) return;
+        if (!/^https?:\/\//i.test(url)) url = `https://${url}`;
+        saveShortcuts([...readShortcuts(), { name, url }]);
+        shortcutForm.reset();
+        shortcutForm.hidden = true;
+      };
+
       loadBookmarks();
+      loadShortcuts();
     </script>
     <!-- Update version after modifications: vYYYYMMDD.HHMM -->
-    <div class="version">v20261009.1200</div>
+    <div class="version">v20261215.0135</div>
   </body>
 </html>
