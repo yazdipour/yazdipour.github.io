@@ -17,7 +17,7 @@
         max-width: 760px;
         margin: 0 auto;
         padding: 40px 20px;
-        background: radial-gradient(circle at 15% 10%, #23264a, transparent 55%), radial-gradient(circle at 85% 70%, #3a2142, transparent 55%), #111111;
+        background: radial-gradient(circle at 15% 10%, #111111, transparent 55%), radial-gradient(circle at 85% 70%, #06402B, transparent 55%), #111111;
         color: #e0e0e0;
         min-height: 100vh;
       }
@@ -144,15 +144,9 @@
         flex-wrap: wrap;
         gap: 12px;
         margin-bottom: 20px;
-        padding: 12px;
-        background: rgba(255, 255, 255, 0.07);
-        backdrop-filter: blur(20px) saturate(180%);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 26px;
-        -webkit-backdrop-filter: blur(20px) saturate(180%);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.25);
       }
       .bookmarks .app-icon {
+        position: relative;
         display: flex;
         text-decoration: none;
       }
@@ -215,6 +209,27 @@
         flex: 1;
         cursor: text;
       }
+      .bookmarks .app-icon::after {
+        content: attr(aria-label);
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: #2c2c2e;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        font-size: 12px;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+      }
+      .bookmarks .app-icon:hover::after,
+      .bookmarks .app-icon:focus-visible::after {
+        opacity: 1;
+      }
       @media (max-width: 640px) {
         .bookmarks .service-grid {
           grid-template-columns: repeat(2, 1fr);
@@ -258,13 +273,13 @@
           {
             name: "Gmail",
             url: "https://mail.google.com/",
-            icon: "simple-icons:google",
+            icon: "logos:google-gmail",
             color: "#d93025",
           },
           {
             name: "Outlook",
             url: "https://outlook.live.com/mail/",
-            icon: "simple-icons:microsoftoutlook",
+            icon: "vscode-icons:file-type-outlook",
             color: "#0078d4",
           },
           {
@@ -303,18 +318,18 @@
             name: "Youtube",
             url: "https://www.youtube.com/feed/subscriptions",
             color: "#ff0000",
-            icon: "mdi:youtube-subscription",
+            icon: "logos:youtube-icon",
           },
           {
             name: "Watch Later",
             url: "https://www.youtube.com/playlist?list=WL",
             color: "#ff0000",
-            icon: "mdi:playlist-play",
+            icon: "mdi:clock-outline",
           },
           {
             name: "Music",
             url: "https://music.youtube.com/",
-            icon: "mdi:playlist-music",
+            icon: "simple-icons:youtubemusic",
             color: "#ff0000",
           },
         ],
@@ -322,7 +337,7 @@
           {
             name: "Gemini",
             url: "https://gemini.google.com/",
-            icon: "simple-icons:google",
+            icon: "material-icon-theme:gemini-ai",
             color: "#4285f4",
           },
           {
@@ -402,9 +417,6 @@
         ],
       };
 
-      // Categories rendered as a row of app-style square icons
-      const appIconCategories = ["Services"];
-
       // Load dynamic bookmarks
       function loadBookmarks() {
         const container = document.getElementById("allBookmarks");
@@ -413,31 +425,13 @@
         for (const [category, services] of Object.entries(bookmarkServices)) {
           html += `<h3>${category}</h3>`;
 
-          if (appIconCategories.includes(category)) {
-            html += '<div class="app-row">';
-            services.forEach((service) => {
-              html += `
-                <a href="${service.url}" class="app-icon" title="${service.name}" target="_self">
+          html += '<div class="app-row">';
+          services.forEach((service) => {
+            html += `
+                <a href="${service.url}" class="app-icon" aria-label="${service.name}" target="_self">
                   <span class="tile"><span class="iconify" data-icon="${service.icon}" data-width="26" style="color: ${service.color}"></span></span>
                 </a>`;
-            });
-            html += "</div>";
-            continue;
-          }
-
-          html += '<div class="service-grid">';
-
-          services.forEach((service) => {
-            const icon = service.icon
-              ? `<span class="icon-container"><span class="iconify" data-icon="${service.icon}" data-width="20" style="color: ${service.color}"></span></span>`
-              : "";
-            html += `
-                        <a href="${service.url}" class="service-card" target="_self">
-                            <h4>${icon}${service.name}</h4>
-                        </a>
-                    `;
           });
-
           html += "</div>";
         }
 
@@ -497,6 +491,6 @@
       loadShortcuts();
     </script>
     <!-- Update version after modifications: vYYYYMMDD.HHMM -->
-    <div class="version">v20261215.0135</div>
+    <div class="version">v20261217.1549</div>
   </body>
 </html>
